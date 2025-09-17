@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NCT DREAM メンバーまとめ</title>
+  <meta name="description" content="NCT DREAMのメンバー基本情報、プロフィール、公式リンクをひと目で確認できる非公式ファンメイド紹介サイト。" />
+  <style>
+    :root{
+      --bg:#0e1117;           /* 背景(濃紺) */
+      --card:#161b22;         /* カード */
+      --text:#e6edf3;         /* 文字 */
+      --muted:#9aa4b2;        /* 補助文字 */
+      --accent:#00c853;       /* NCT DREAMをイメージしたグリーン */
+      --chip:#243b2e;         /* アクセントの淡色 */
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica,Arial,"Noto Sans JP","Hiragino Kaku Gothic ProN","Yu Gothic UI",sans-serif;}
+    header{position:sticky;top:0;z-index:10;background:linear-gradient(180deg,#0e1117 70%,rgba(14,17,23,0));backdrop-filter:saturate(140%) blur(6px);}
+    .wrap{max-width:1000px;margin:auto;padding:16px}
+    .title{display:flex;align-items:center;gap:12px}
+    .logo{width:40px;height:40px;border-radius:10px;background:conic-gradient(from 0deg,var(--accent),#66ffa6,var(--accent));}
+    h1{font-size:1.6rem;margin:10px 0}
+    .desc{color:var(--muted);font-size:.95rem;}
+    .toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
+    .search{flex:1;min-width:220px;display:flex;gap:8px;align-items:center;background:var(--card);border:1px solid #263042;border-radius:12px;padding:10px 12px}
+    .search input{flex:1;border:none;outline:none;background:transparent;color:var(--text);font-size:14px}
+    .filter{display:flex;gap:8px;flex-wrap:wrap}
+    .chip{cursor:pointer;user-select:none;border:1px solid #274235;background:var(--chip);color:#b6f2c9;border-radius:999px;padding:8px 12px;font-size:12px}
+    .chip[aria-pressed="true"]{background:var(--accent);color:#06210f;border-color:transparent}
+
+    main{padding:8px 0 28px}
+    .grid{display:grid;grid-template-columns:repeat(12,1fr);gap:16px}
+    .card{grid-column:span 12;background:var(--card);border:1px solid #263042;border-radius:16px;overflow:hidden;box-shadow:0 10px 20px rgba(0,0,0,.25)}
+    @media (min-width:600px){.card{grid-column:span 6}}
+    @media (min-width:900px){.card{grid-column:span 4}}
+
+    .hero{position:relative;aspect-ratio:16/9;background:#0a0d12;display:grid;place-items:center}
+    .hero .placeholder{font-size:12px;color:var(--muted)}
+    .badge{position:absolute;left:12px;top:12px;background:var(--accent);color:#05220f;border-radius:999px;padding:6px 10px;font-weight:700;font-size:12px}
+    .content{padding:14px 14px 16px}
+    .name{display:flex;align-items:baseline;gap:10px}
+    .name h2{font-size:1.15rem;margin:0}
+    .name small{color:var(--muted)}
+    .meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+    .meta .pill{border:1px solid #304257;border-radius:999px;padding:6px 10px;font-size:12px;color:#c8d1db}
+    .bio{font-size:.95rem;line-height:1.6;color:#cfd7e1}
+    .links{display:flex;gap:10px;margin-top:14px}
+    .links a{display:inline-flex;gap:8px;align-items:center;text-decoration:none;background:#0f1a13;border:1px solid #274235;color:#b6f2c9;padding:8px 12px;border-radius:10px;font-size:13px}
+    footer{border-top:1px solid #263042;margin-top:20px;color:var(--muted);font-size:12px;padding:18px 0}
+    .notice{background:#0f141a;border:1px dashed #2b3a4a;border-radius:12px;padding:12px;color:#b5c0cc;margin-top:12px}
+    .muted{color:var(--muted)}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="title">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>NCT DREAM メンバーまとめ</h1>
+          <p class="desc">NCT DREAM の現メンバー7人の基本情報とプロフィールリンクをシンプルに紹介する非公式ページです。</p>
+        </div>
+      </div>
+      <div class="toolbar">
+        <label class="search" aria-label="名前やキーワードで検索">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 21l-4.3-4.3" stroke="#9aa4b2" stroke-width="2" stroke-linecap="round"/><circle cx="11" cy="11" r="7" stroke="#9aa4b2" stroke-width="2"/></svg>
+          <input id="q" type="search" placeholder="例: Mark / 中国 / ボーカル" />
+        </label>
+        <div class="filter" role="group" aria-label="国籍フィルタ">
+          <button class="chip" data-nat="all" aria-pressed="true">すべて</button>
+          <button class="chip" data-nat="韓国">韓国</button>
+          <button class="chip" data-nat="中国">中国</button>
+          <button class="chip" data-nat="その他">その他</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div id="grid" class="grid" aria-live="polite"></div>
+
+    <div class="notice">
+      <strong>画像について:</strong> 著作権の都合により本テンプレートでは写真を同梱していません。<br>
+      各カードの上部 <span class="muted">(16:9)</span> の黒い領域に、手元の画像を <code>&lt;img&gt;</code> で差し替えてご利用ください。ローカル画像でも OK、GitHub Pages 上の相対パスでも表示できます。
+    </div>
+
+    <footer>
+      <div>© ファンメイド / 学習・個人利用向けテンプレート。公式情報は所属事務所・公式サイトをご確認ください。</div>
+    </footer>
+  </main>
+
+  <script>
+    // --- データ ---
+    const members = [
+      {
+        stage:"Mark",
+        native:"マーク",
+        full:"Mark Lee / イ・マーク",
+        nation:"その他", // カナダ生まれ・韓国系
+        birth:"1999-08-02",
+        roles:["ラップ","ボーカル","ダンス"],
+        note:"NCT 127/NCT Uでも活動。多才なラッパー兼ボーカリスト。",
+        links:{ official:"https://www.smtown.com/artist/musician/10411", insta:"https://www.instagram.com/mark_tuan?" }
+      },
+      {
+        stage:"Renjun",
+        native:"レンジュン",
+        full:"Huang Renjun / ファン・レンジュン",
+        nation:"中国",
+        birth:"2000-03-23",
+        roles:["ボーカル"],
+        note:"安定感あるボーカル。中国黒竜江省出身。",
+        links:{ official:"https://www.smtown.com/artist/musician/10411" }
+      },
+      {
+        stage:"Jeno",
+        native:"ジェノ",
+        full:"Lee Jeno / イ・ジェノ",
+        nation:"韓国",
+        birth:"2000-04-23",
+        roles:["ラップ","ダンス","ボーカル"],
+        note:"力強いパフォーマンスと整った低音ラップ。",
+        links:{ official:"https://www.smtown.com/artist/musician/10411" }
+      },
+      {
+        stage:"Haechan",
+        native:"へチャン",
+        full:"Lee Haechan / イ・ドンヒョク",
+        nation:"韓国",
+        birth:"2000-06-06",
+        roles:["メインボーカル"],
+        note:"明るいトーンと表現力の高い歌唱。NCT 127でも活動。",
+        links:{ official:"https://www.smtown.com/artist/musician/10411" }
+      },
+      {
+        stage:"Jaemin",
+        native:"ジェミン",
+        full:"Na Jaemin / ナ・ジェミン",
+        nation:"韓国",
+        birth:"2000-08-13",
+        roles:["ボーカル","ダンス"],
+        note:"柔らかいボーカルと繊細な表現。",
+        links:{ official:"https://www.smtown.com/artist/musician/10411" }
+      },
+      {
+        stage:"Chenle",
+        native:"チョンロ",
+        full:"Zhong Chenle / チョン・チェンラー",
+        nation:"中国",
+        birth:"2001-11-22",
+        roles:["ボーカル"],
+        note:"澄んだ高音が魅力。中国・上海出身。",
+        links:{ official:"https://www.smtown.com/artist/musician/10411" }
+      },
+      {
+        stage:"Jisung",
+        native:"チソン",
+        full:"Park Jisung / パク・チソン",
+        nation:"韓国",
+        birth:"2002-02-05",
+        roles:["ダンス","ボーカル"],
+        note:"しなやかなダンススキルと落ち着いた低音。",
+        links:{ official:"https://www.smtown.com/artist/musician/10411" }
+      }
+    ];
+
+    // --- レンダリング ---
+    const grid = document.getElementById('grid');
+
+    function cardTemplate(m){
+      return `
+      <article class="card" data-nation="${m.nation}" data-roles="${m.roles.join(',')}">
+        <div class="hero" aria-label="${m.stage} 画像領域">
+          <!-- 画像を追加する場合は下の一行を置き換えます -->
+          <div class="placeholder">画像をここに追加</div>
+          <span class="badge">${m.stage}</span>
+        </div>
+        <div class="content">
+          <div class="name">
+            <h2>${m.native}</h2>
+            <small>${m.full}</small>
+          </div>
+          <div class="meta">
+            <span class="pill">国籍: ${m.nation}</span>
+            <span class="pill">誕生日: ${m.birth}</span>
+            <span class="pill">担当: ${m.roles.join('・')}</span>
+          </div>
+          <p class="bio">${m.note}</p>
+          <div class="links">
+            ${m.links?.official ? `<a href="${m.links.official}" target="_blank" rel="noopener">公式プロフィール</a>` : ''}
+          </div>
+        </div>
+      </article>`;
+    }
+
+    function render(list){
+      grid.innerHTML = list.map(cardTemplate).join('');
+    }
+
+    // 初期表示
+    render(members);
+
+    // --- 検索 & フィルタ ---
+    const q = document.getElementById('q');
+    const chips = [...document.querySelectorAll('.chip')];
+    let nat = 'all';
+
+    function applyFilter(){
+      const v = (q.value || '').toLowerCase();
+      const filtered = members.filter(m => {
+        const hit = [m.stage,m.native,m.full,m.nation,m.roles.join(','),m.note].join(' ').toLowerCase().includes(v);
+        const natOK = nat === 'all' ? true : (nat === 'その他' ? (m.nation !== '韓国' && m.nation !== '中国') : m.nation === nat);
+        return hit && natOK;
+      });
+      render(filtered);
+    }
+
+    q.addEventListener('input', applyFilter);
+
+    chips.forEach(btn => btn.addEventListener('click', () => {
+      chips.forEach(b => b.setAttribute('aria-pressed','false'));
+      btn.setAttribute('aria-pressed','true');
+      nat = btn.dataset.nat;
+      applyFilter();
+    }));
+  </script>
+</body>
+</html>
